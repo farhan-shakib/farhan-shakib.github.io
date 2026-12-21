@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>تلاوة — اقرأ القرآن، وشاهد الآية.</title>
+    <meta name="title" content="تلاوة — اقرأ القرآن، وشاهد الآية." />
+    <meta name="description" content="اقرأ من أي موضع في القرآن ويتابعك تلاوة كلمة كلمة، وينبّهك للكلمة الناقصة والزائدة والمختلفة. يعمل على جهازك، وصوتك لا يُرفع أبدًا." />
+    <meta name="robots" content="index, follow" />
+    <meta name="application-name" content="Tilawa" />
+    <meta name="theme-color" content="#1B29E0" />
+    <link rel="canonical" href="https://tilawa.dev/ar/" />
+    <link rel="alternate" hreflang="en" href="https://tilawa.dev/" />
+    <link rel="alternate" hreflang="ar" href="https://tilawa.dev/ar/" />
+    <link rel="icon" href="/tilawa/icon-192.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Tilawa" />
+    <meta property="og:title" content="تلاوة — اقرأ القرآن، وشاهد الآية." />
+    <meta property="og:description" content="اقرأ من أي موضع في القرآن ويتابعك تلاوة كلمة كلمة، وينبّهك للكلمة الناقصة والزائدة والمختلفة. يعمل على جهازك، وصوتك لا يُرفع أبدًا." />
+    <meta property="og:url" content="https://tilawa.dev/ar/" />
+    <meta property="og:image" content="https://tilawa.dev/meta-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Tilawa following a Quran recitation word by word." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="تلاوة — اقرأ القرآن، وشاهد الآية." />
+    <meta name="twitter:description" content="اقرأ من أي موضع في القرآن ويتابعك تلاوة كلمة كلمة، وينبّهك للكلمة الناقصة والزائدة والمختلفة. يعمل على جهازك، وصوتك لا يُرفع أبدًا." />
+    <meta name="twitter:image" content="https://tilawa.dev/meta-image.png" />
+    <script type="module" crossorigin src="/tilawa/assets/main-DpK1k6T0.js"></script>
+    <link rel="stylesheet" crossorigin href="/tilawa/assets/main-IFp_MGVl.css">
+    <link rel="preload" href="/tilawa/assets/digital-khatt-v2-CyJkMIrJ.woff2" as="font" type="font/woff2" crossorigin="">
+  </head>
+  <!-- The Arabic page. Same structure and ids as ../index.html: change both together. -->
+  <body data-view="idle">
+    <script>if (new URLSearchParams(location.search).get("hero") !== "field") document.body.classList.add("hero-mushaf");</script>
+    <div id="app">
+      <main>
+        <div class="hero">
+          <header class="top">
+            <a class="wordmark" href="./" aria-label="Tilawa"><span>tilawa</span><span lang="ar">تلاوة</span></a>
+            <span class="fork-note">نسخة متفرّعة بإعداد <a href="https://farhan-shakib.github.io" target="_blank" rel="noopener">فرحان</a></span>
+          </header>
+
+          <h1 id="intro-title">اقرأ من أي موضع في القرآن. <span>تلاوة يعرف أين أنت.</span></h1>
+
+          <section id="stage" class="stage" aria-labelledby="demo-title">
+            <h2 id="demo-title" class="sr">جرّب تلاوة</h2>
+            <div class="book-placeholder" aria-hidden="true"><div></div></div>
+            <canvas id="field" aria-hidden="true"></canvas>
+            <p id="field-tip" class="tip" hidden></p>
+
+            <div id="example" class="layer">
+              <div class="place-row">
+                <span class="tag">مثال</span>
+                <span id="example-status" class="place"></span>
+                <span id="example-note" class="chip" hidden></span>
+              </div>
+              <p id="example-verse" class="verse" dir="rtl" lang="ar" aria-hidden="true"></p>
+            </div>
+
+            <div id="recitation" class="layer recitation" hidden>
+              <div class="place-row">
+                <p id="place" class="place">جارٍ الاستماع</p>
+                <span id="level" class="level" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+              </div>
+              <div class="verse-wrap">
+                <p id="ayah" class="verse ayah" dir="rtl" lang="ar" aria-live="off"></p>
+                <p id="hint" class="hint">اقرأ بضع كلمات، وسيعرف تلاوة موضعك.</p>
+              </div>
+            </div>
+            <span id="status">على جهازك</span>
+            <button id="btn-full" class="icon-btn" type="button" aria-label="ملء الشاشة" title="ملء الشاشة" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg></button>
+          </section>
+
+          <div id="notes-wrap" class="notes-wrap" hidden>
+            <h3 class="notes-title">تستحق المراجعة</h3>
+            <ol id="notes" class="notes" aria-live="polite"></ol>
+          </div>
+
+          <div class="dock">
+            <div id="view-idle" class="view">
+              <button id="btn-start" class="primary-btn" type="button">
+                <svg width="18" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3" /><path d="M5 10v2a7 7 0 0014 0v-2M12 19v3M8 22h8" /></svg>
+                <span>ابدأ التلاوة</span>
+              </button>
+              <p class="demo-note">مجاني ومفتوح المصدر. تنزيل لمرة واحدة حتى 70 ميغابايت. صوتك يبقى على جهازك.</p>
+            </div>
+
+            <div id="view-loading" class="view" hidden>
+              <div class="state-content">
+                <h3>جارٍ التجهيز…</h3>
+                <p id="loading-detail" class="demo-copy">تنزيل لمرة واحدة. في المرة القادمة يبدأ تلاوة فورًا، حتى بدون إنترنت.</p>
+                <div class="progress-row">
+                  <div class="progress-track" id="progress-track" role="progressbar" aria-label="جارٍ التجهيز" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress"></div></div>
+                  <p id="progress-label">0%</p>
+                </div>
+              </div>
+              <button id="btn-cancel" class="secondary-btn" type="button">إلغاء</button>
+            </div>
+
+            <div id="view-load-error" class="view" role="alert" hidden>
+              <div class="state-content">
+                <h3>تعذّر تجهيز تلاوة.</h3>
+                <p class="demo-copy">تحقق من اتصالك وحاول مرة أخرى. ما تم تنزيله محفوظ.</p>
+                <p id="load-error-detail" class="error-detail"></p>
+              </div>
+              <button id="btn-retry-load" class="primary-btn" type="button">حاول مرة أخرى</button>
+            </div>
+
+            <div id="view-mic-pending" class="view" role="status" hidden>
+              <div class="state-content">
+                <h3>اسمح باستخدام الميكروفون</h3>
+                <p class="demo-copy">اختر «سماح» في نافذة المتصفح. إن لم تظهر، انظر الأيقونة بجانب شريط العنوان.</p>
+              </div>
+            </div>
+
+            <div id="view-mic-error" class="view" role="alert" hidden>
+              <div class="state-content">
+                <h3 id="mic-error-title">الميكروفون محجوب.</h3>
+                <p id="mic-error-detail" class="demo-copy"></p>
+              </div>
+              <button id="btn-retry-mic" class="primary-btn" type="button">حاول مرة أخرى</button>
+            </div>
+
+            <div id="view-listening" class="view" hidden>
+              <div class="live" role="status">
+                <span class="live-mic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3" /><path d="M5 10v2a7 7 0 0014 0v-2M12 19v3" /></svg></span>
+                <span class="live-meter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+                <span class="live-text"><strong id="live-title">جارٍ الاستماع</strong><span id="live-detail">اقرأ من أي موضع. الصوت يبقى على جهازك.</span></span>
+              </div>
+              <button id="btn-stop" class="secondary-btn" type="button"><span class="stop-icon" aria-hidden="true"></span><span>إيقاف</span></button>
+            </div>
+
+            <div id="view-stopped" class="view" hidden>
+              <p id="summary" class="summary"></p>
+              <button id="btn-again" class="primary-btn" type="button">اقرأ مرة أخرى</button>
+            </div>
+          </div>
+
+          <div class="full-bar">
+            <div class="full-views" role="group" aria-label="عدد الصفحات المعروضة">
+              <button id="btn-one" type="button" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="1.5" /></svg><span>صفحة واحدة</span></button>
+              <button id="btn-two" type="button" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="1.5" /><path d="M12 4v16" /></svg><span>صفحتان</span></button>
+            </div>
+            <button id="btn-tilt" class="icon-btn" type="button" aria-pressed="false" aria-label="عرض مائل للمصحف" title="عرض مائل للمصحف"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 6h10l4 12H3zM12 6v12" /></svg></button>
+            <button id="btn-exit-full" class="icon-btn" type="button" aria-label="الخروج من ملء الشاشة" title="الخروج من ملء الشاشة"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+          </div>
+        </div>
+
+        <div class="strip" role="group" aria-label="خيارات التلاوة">
+          <div class="option">
+            <label class="switch">
+              <input id="toggle-pron" type="checkbox" role="switch" checked aria-describedby="pron-note" />
+              <span>النطق والتجويد</span>
+            </label>
+            <p id="pron-note" class="scope-note">مراجعة الحركات والحروف والشدّة والمدّ والتفخيم والغنّة والقلقلة.</p>
+          </div>
+          <div id="look" class="option">
+            <label class="switch">
+              <input id="toggle-indopak" type="checkbox" role="switch" disabled aria-describedby="indopak-note" />
+              <span>مصحف إندوباك، ١٥ سطرًا</span>
+            </label>
+            <label id="stretch-row" class="switch" hidden>
+              <input id="toggle-stretch" type="checkbox" role="switch" checked disabled />
+              <span>تطويل الحروف لملء السطر</span>
+            </label>
+            <p id="indopak-note" class="scope-note">اقرأ من مصحف قدرة الله (٦١٠ صفحات) بدلًا من مصحف المدينة.</p>
+            <p id="look-error" class="scope-note" role="alert" hidden>تعذّر تحميل هذا المصحف. تحقّق من اتصالك وحاول مرة أخرى.</p>
+            <label class="switch">
+              <input id="toggle-tilt" type="checkbox" role="switch" checked disabled />
+              <span>عرض مائل للمصحف</span>
+            </label>
+          </div>
+          <details id="passage" class="disclosure option">
+            <summary><span>راجع مقطعًا محددًا<small>اختر السورة وحدّد أول آية وآخر آية.</small></span></summary>
+            <form id="passage-form" class="passage-form">
+              <p>اختر ما ستقرؤه. يلتزم تلاوة بالمقطع وينبّهك لأي كلمة ناقصة أو زائدة أو مختلفة.</p>
+              <label>السورة <select id="passage-surah" required><option value="">جارٍ التحميل…</option></select></label>
+              <div class="passage-range">
+                <label>من الآية <input id="passage-from" type="number" min="1" value="1" required inputmode="numeric" /></label>
+                <label>إلى الآية <input id="passage-to" type="number" min="1" value="7" required inputmode="numeric" /></label>
+              </div>
+              <button id="btn-passage" class="secondary-btn" type="submit">ابدأ هذا المقطع</button>
+            </form>
+          </details>
+          <details id="tech" class="disclosure option tech">
+            <summary><span>تفاصيل تقنية<small>تعرّف على طريقة عمل تلاوة على جهازك.</small></span></summary>
+            <dl id="tech-list">
+              <dt>يعمل على</dt><dd id="tech-backend">لم يُحمَّل بعد. يستخدم تلاوة WebGPU إن توفّر، وإلا WebAssembly.</dd>
+            </dl>
+          </details>
+        </div>
+
+        <section class="paper about features" aria-labelledby="features-title">
+          <h2 id="features-title">المزايا</h2>
+          <p class="lede">من <a href="https://tilawa.dev" target="_blank" rel="noopener">تلاوة</a>، المشروع الأصلي المجاني ومفتوح المصدر. <a href="https://github.com/yazinsai/tilawa" target="_blank" rel="noopener">على GitHub</a></p>
+          <div class="does">
+            <article>
+              <h3>يتابعك كلمة كلمة</h3>
+              <p>تُظلَّل الكلمة التي تقرؤها لحظة نطقها، على سرعتك أنت.</p>
+            </article>
+            <article>
+              <h3>يعرف موضعك من الصوت وحده</h3>
+              <p>لا حاجة لاختيار سورة. ابدأ من أي آية من الآيات الـ6236 ويعرف موضعك خلال كلمات.</p>
+            </article>
+            <article>
+              <h3>ينبّه لأخطاء الحفظ</h3>
+              <p>الكلمة الناقصة أو الزائدة أو المختلفة، أو المقطع المتروك، تُسجَّل بعد التأكد منها. وإن صحّحت نفسك أُزيلت الملاحظة.</p>
+            </article>
+            <article>
+              <h3>النطق والتجويد</h3>
+              <p>يراجع الحركات والحروف والشدّة والمدّ والتفخيم والغنّة والقلقلة.</p>
+            </article>
+            <article>
+              <h3>تدرّب على مقطع</h3>
+              <p>اختر سورة ومدى من الآيات، فيبقى داخلها وينبّهك لكل نقص أو زيادة أو اختلاف.</p>
+            </article>
+            <article>
+              <h3>يعمل على جهازك</h3>
+              <p>بعد تنزيل واحد بنحو 70 ميغابايت يعمل دون اتصال. صوتك لا يُرفع أبدًا.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="paper about features fork" aria-labelledby="fork-title">
+          <h2 id="fork-title">مزايا هذه النسخة</h2>
+          <p class="lede">أُضيفت في هذه النسخة، فوق كل ما سبق.</p>
+          <div class="does">
+            <article>
+              <h3>مصحف هندي باكستاني من 15 سطرًا</h3>
+              <p>مصحف قدرة الله في 610 صفحات بخط النستعليق، مع مفتاح للتبديل. ويبقى المصحف المدني هو الافتراضي.</p>
+            </article>
+            <article>
+              <h3>مدّ الحروف لملء السطر</h3>
+              <p>اختر أن تمتدّ أسطر المصحف الهندي إلى العرض كاملًا كما في المطبوع، أو أن تبقى بطولها الطبيعي.</p>
+            </article>
+            <article>
+              <h3>ملء الشاشة، صفحة أو صفحتان</h3>
+              <p>المصحف وحده، وتحته زرّا البدء والإيقاف. على الهاتف عموديًا تظهر صفحة واحدة، وأفقيًا صفحتان.</p>
+            </article>
+            <article>
+              <h3>مصحف مائل أو مسطّح</h3>
+              <p>اعرض المصحف مائلًا كأنه على طاولة، أو مسطّحًا أمامك. لكلٍّ من الصفحة وملء الشاشة إعداده الخاص.</p>
+            </article>
+            <article>
+              <h3>مهيّأ للهاتف</h3>
+              <p>في ملء الشاشة ينتظر ملخّص تلاوتك حتى تخرج، فتبقى الصفحة بحجمها الكامل.</p>
+            </article>
+          </div>
+        </section>
+      </main>
+      <footer class="site-foot">
+        <div class="foot-brand">
+          <a class="wordmark" href="./" aria-label="Tilawa"><span>tilawa</span><span lang="ar">تلاوة</span></a>
+          <span class="fork-note">نسخة متفرّعة بإعداد <a href="https://farhan-shakib.github.io" target="_blank" rel="noopener">فرحان</a></span>
+          <p>اقرأ من أي موضع في القرآن، ويتابعك على جهازك.</p>
+        </div>
+        <nav aria-label="المشروع الأصلي"><h2>المشروع الأصلي</h2>
+          <a href="https://tilawa.dev" target="_blank" rel="noopener">موقع تلاوة</a>
+          <a href="https://github.com/yazinsai/tilawa" target="_blank" rel="noopener">الشيفرة على GitHub</a>
+          <a href="https://github.com/yazinsai/tilawa/blob/main/LICENSE" target="_blank" rel="noopener">رخصة MIT</a>
+        </nav>
+        <nav aria-label="هذه النسخة"><h2>هذه النسخة</h2>
+          <a href="https://farhan-shakib.github.io" target="_blank" rel="noopener">موقع فرحان</a>
+          <a href="../" lang="en" hreflang="en">English</a>
+          <a href="../bn/" lang="bn" hreflang="bn">বাংলা</a>
+        </nav>
+        <nav aria-label="الشكر والمصادر"><h2>الشكر والمصادر</h2>
+          <a href="https://qul.tarteel.ai/resources/mushaf-layout/indopak-15-lines-layout-qudratullah?tab=licence" target="_blank" rel="noopener">تخطيط المصحف الهندي: QUL (CC BY 4.0)</a>
+          <a href="https://qul.tarteel.ai/resources/font/indopak-nastaleeq-font?tab=licence" target="_blank" rel="noopener">خط المصحف الهندي ونصّه: أيمن صدّيقي</a>
+          <a href="https://github.com/yazinsai/tilawa#licence-and-credits" target="_blank" rel="noopener">نموذج الصوت: تلاوة (CC BY 4.0)</a>
+        </nav>
+        <p class="foot-end">مجاني ومفتوح المصدر. صوتك يبقى على جهازك.</p>
+      </footer>
+    </div>
+  </body>
+</html>

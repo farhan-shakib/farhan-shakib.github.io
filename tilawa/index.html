@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Tilawa — Recite the Quran. See the verse.</title>
+    <meta name="title" content="Tilawa — Recite the Quran. See the verse." />
+    <meta name="description" content="Recite from anywhere in the Quran and Tilawa follows you word by word, noting missed, extra and different words. It runs on your device; your audio is never uploaded." />
+    <meta name="robots" content="index, follow" />
+    <meta name="application-name" content="Tilawa" />
+    <meta name="theme-color" content="#1B29E0" />
+    <link rel="canonical" href="https://tilawa.dev" />
+    <link rel="alternate" hreflang="en" href="https://tilawa.dev/" />
+    <link rel="alternate" hreflang="ar" href="https://tilawa.dev/ar/" />
+    <link rel="icon" href="/tilawa/icon-192.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Tilawa" />
+    <meta property="og:title" content="Tilawa — Recite the Quran. See the verse." />
+    <meta property="og:description" content="Recite from anywhere in the Quran and Tilawa follows you word by word, on your device." />
+    <meta property="og:url" content="https://tilawa.dev" />
+    <meta property="og:image" content="https://tilawa.dev/meta-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Tilawa following a Quran recitation word by word." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tilawa — Recite the Quran. See the verse." />
+    <meta name="twitter:description" content="Recite from anywhere in the Quran and Tilawa follows you word by word, on your device." />
+    <meta name="twitter:image" content="https://tilawa.dev/meta-image.png" />
+    <script type="module" crossorigin src="/tilawa/assets/main-DpK1k6T0.js"></script>
+    <link rel="stylesheet" crossorigin href="/tilawa/assets/main-IFp_MGVl.css">
+    <link rel="preload" href="/tilawa/assets/digital-khatt-v2-CyJkMIrJ.woff2" as="font" type="font/woff2" crossorigin="">
+  </head>
+  <body data-view="idle">
+    <script>if (new URLSearchParams(location.search).get("hero") !== "field") document.body.classList.add("hero-mushaf");</script>
+    <div id="app">
+      <main>
+        <div class="hero">
+          <header class="top">
+            <a class="wordmark" href="./" aria-label="Tilawa"><span>tilawa</span><span lang="ar">تلاوة</span></a>
+            <span class="fork-note">A fork by <a href="https://farhan-shakib.github.io" target="_blank" rel="noopener">Farhan</a></span>
+          </header>
+
+          <h1 id="intro-title">Recite from anywhere in the Quran. <span>Tilawa finds you.</span></h1>
+
+          <section id="stage" class="stage" aria-labelledby="demo-title">
+            <h2 id="demo-title" class="sr">Try Tilawa</h2>
+            <div class="book-placeholder" aria-hidden="true"><div></div></div>
+            <canvas id="field" aria-hidden="true"></canvas>
+            <p id="field-tip" class="tip" hidden></p>
+
+            <div id="example" class="layer">
+              <div class="place-row">
+                <span class="tag">Example</span>
+                <span id="example-status" class="place"></span>
+                <span id="example-note" class="chip" hidden></span>
+              </div>
+              <p id="example-verse" class="verse" dir="rtl" lang="ar" aria-hidden="true"></p>
+            </div>
+
+            <div id="recitation" class="layer recitation" hidden>
+              <div class="place-row">
+                <p id="place" class="place">Listening</p>
+                <span id="level" class="level" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+              </div>
+              <div class="verse-wrap">
+                <p id="ayah" class="verse ayah" dir="rtl" lang="ar" aria-live="off"></p>
+                <p id="hint" class="hint">Recite a few words. Tilawa will find your place.</p>
+              </div>
+            </div>
+            <span id="status">On-device</span>
+            <button id="btn-full" class="icon-btn" type="button" aria-label="Full screen" title="Full screen" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg></button>
+          </section>
+
+          <div id="notes-wrap" class="notes-wrap" hidden>
+            <h3 class="notes-title">Worth a second look</h3>
+            <ol id="notes" class="notes" aria-live="polite"></ol>
+          </div>
+
+          <div class="dock">
+            <div id="view-idle" class="view">
+              <button id="btn-start" class="primary-btn" type="button">
+                <svg width="18" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3" /><path d="M5 10v2a7 7 0 0014 0v-2M12 19v3M8 22h8" /></svg>
+                <span>Start reciting</span>
+              </button>
+              <p class="demo-note">Free and open source. Up to 70 MB to download, once. Your audio stays on this device.</p>
+            </div>
+
+            <div id="view-loading" class="view" hidden>
+              <div class="state-content">
+                <h3>Getting ready…</h3>
+                <p id="loading-detail" class="demo-copy">Downloading once. Next time Tilawa starts straight away, even offline.</p>
+                <div class="progress-row">
+                  <div class="progress-track" id="progress-track" role="progressbar" aria-label="Getting ready" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress"></div></div>
+                  <p id="progress-label">0%</p>
+                </div>
+              </div>
+              <button id="btn-cancel" class="secondary-btn" type="button">Cancel</button>
+            </div>
+
+            <div id="view-load-error" class="view" role="alert" hidden>
+              <div class="state-content">
+                <h3>Tilawa couldn't get ready.</h3>
+                <p class="demo-copy">Check your connection and try again. Anything already downloaded is kept.</p>
+                <p id="load-error-detail" class="error-detail"></p>
+              </div>
+              <button id="btn-retry-load" class="primary-btn" type="button">Try again</button>
+            </div>
+
+            <div id="view-mic-pending" class="view" role="status" hidden>
+              <div class="state-content">
+                <h3>Allow microphone access</h3>
+                <p class="demo-copy">Choose Allow in your browser's prompt. If you don't see one, check the icon beside the address bar.</p>
+              </div>
+            </div>
+
+            <div id="view-mic-error" class="view" role="alert" hidden>
+              <div class="state-content">
+                <h3 id="mic-error-title">Microphone access is blocked.</h3>
+                <p id="mic-error-detail" class="demo-copy"></p>
+              </div>
+              <button id="btn-retry-mic" class="primary-btn" type="button">Try again</button>
+            </div>
+
+            <div id="view-listening" class="view" hidden>
+              <div class="live" role="status">
+                <span class="live-mic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3" /><path d="M5 10v2a7 7 0 0014 0v-2M12 19v3" /></svg></span>
+                <span class="live-meter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+                <span class="live-text"><strong id="live-title">Listening</strong><span id="live-detail">Recite from anywhere. Audio stays on this device.</span></span>
+              </div>
+              <button id="btn-stop" class="secondary-btn" type="button"><span class="stop-icon" aria-hidden="true"></span><span>Stop</span></button>
+            </div>
+
+            <div id="view-stopped" class="view" hidden>
+              <p id="summary" class="summary"></p>
+              <button id="btn-again" class="primary-btn" type="button">Recite again</button>
+            </div>
+          </div>
+
+          <div class="full-bar">
+            <div class="full-views" role="group" aria-label="Pages shown">
+              <button id="btn-one" type="button" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="1.5" /></svg><span>One page</span></button>
+              <button id="btn-two" type="button" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="1.5" /><path d="M12 4v16" /></svg><span>Two pages</span></button>
+            </div>
+            <button id="btn-tilt" class="icon-btn" type="button" aria-pressed="false" aria-label="Tilted book" title="Tilted book"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 6h10l4 12H3zM12 6v12" /></svg></button>
+            <button id="btn-exit-full" class="icon-btn" type="button" aria-label="Exit full screen" title="Exit full screen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+          </div>
+        </div>
+
+        <div class="strip" role="group" aria-label="Recitation options">
+          <div class="option">
+            <label class="switch">
+              <input id="toggle-pron" type="checkbox" role="switch" checked aria-describedby="pron-note" />
+              <span>Pronunciation &amp; Tajweed</span>
+            </label>
+            <p id="pron-note" class="scope-note">Check vowels, letters, shadda, madd, tafkheem, ghunna and qalqalah.</p>
+          </div>
+          <div id="look" class="option">
+            <label class="switch">
+              <input id="toggle-indopak" type="checkbox" role="switch" disabled aria-describedby="indopak-note" />
+              <span>IndoPak 15-line mushaf</span>
+            </label>
+            <label id="stretch-row" class="switch" hidden>
+              <input id="toggle-stretch" type="checkbox" role="switch" checked disabled />
+              <span>Stretch letters to fill lines</span>
+            </label>
+            <p id="indopak-note" class="scope-note">610 pages, Qudratullah layout, instead of the Madani mushaf.</p>
+            <p id="look-error" class="scope-note" role="alert" hidden>Couldn't load that mushaf. Check your connection and try again.</p>
+            <label class="switch">
+              <input id="toggle-tilt" type="checkbox" role="switch" checked disabled />
+              <span>Tilted book</span>
+            </label>
+          </div>
+          <details id="passage" class="disclosure option">
+            <summary><span>Practise a passage<small>Choose a surah and a range of ayahs.</small></span></summary>
+            <form id="passage-form" class="passage-form">
+              <p>Pick what you're about to recite. Tilawa stays inside it and points out anything missed, added or different.</p>
+              <label>Surah <select id="passage-surah" required><option value="">Loading…</option></select></label>
+              <div class="passage-range">
+                <label>From ayah <input id="passage-from" type="number" min="1" value="1" required inputmode="numeric" /></label>
+                <label>To ayah <input id="passage-to" type="number" min="1" value="7" required inputmode="numeric" /></label>
+              </div>
+              <button id="btn-passage" class="secondary-btn" type="submit">Start this passage</button>
+            </form>
+          </details>
+          <details id="tech" class="disclosure option tech">
+            <summary><span>Technical details<small>See how Tilawa runs on this device.</small></span></summary>
+            <dl id="tech-list">
+              <dt>Runs on</dt><dd id="tech-backend">Not loaded yet. Tilawa uses WebGPU where it can and falls back to WebAssembly (WASM).</dd>
+            </dl>
+          </details>
+        </div>
+
+        <section class="paper about features" aria-labelledby="features-title">
+          <h2 id="features-title">Features</h2>
+          <p class="lede">From <a href="https://tilawa.dev" target="_blank" rel="noopener">Tilawa</a>, the original free and open-source project. <a href="https://github.com/yazinsai/tilawa" target="_blank" rel="noopener">See it on GitHub</a></p>
+          <div class="does">
+            <article>
+              <h3>Follows you word by word</h3>
+              <p>The word you're on is highlighted as you say it, at your own pace.</p>
+            </article>
+            <article>
+              <h3>Finds your place from the sound alone</h3>
+              <p>There's no surah to pick. Start at any of the 6,236 ayahs and it locks on within a few words.</p>
+            </article>
+            <article>
+              <h3>Catches memorization mistakes</h3>
+              <p>A missed, added or different word, or a skipped passage, is noted once it's confirmed. Correct yourself and the note is taken back.</p>
+            </article>
+            <article>
+              <h3>Pronunciation and Tajweed</h3>
+              <p>Checks vowels, letters, shadda, madd, tafkheem, ghunna and qalqalah.</p>
+            </article>
+            <article>
+              <h3>Practise a passage</h3>
+              <p>Choose a surah and a range of ayahs. It stays inside them and points out anything missed, added or different.</p>
+            </article>
+            <article>
+              <h3>Runs on your device</h3>
+              <p>After one download of about 70 MB it works with no connection. Your audio is never uploaded.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="paper about features fork" aria-labelledby="fork-title">
+          <h2 id="fork-title">Features of this fork</h2>
+          <p class="lede">Added in this version, on top of everything above.</p>
+          <div class="does">
+            <article>
+              <h3>IndoPak 15-line mushaf</h3>
+              <p>The 610-page Qudratullah mushaf in Nastaleeq script, with a switch. The Madani mushaf stays the default.</p>
+            </article>
+            <article>
+              <h3>Stretch letters to fill lines</h3>
+              <p>Choose whether the IndoPak lines are stretched to the full width, as in print, or left at their natural length.</p>
+            </article>
+            <article>
+              <h3>Full screen, one page or two</h3>
+              <p>Just the mushaf, with Start and Stop under it. On a phone held upright it shows one page; turn it sideways for two.</p>
+            </article>
+            <article>
+              <h3>Tilted or flat book</h3>
+              <p>Show the book tilted, as if lying on a table, or flat to the screen. Set separately for the page and for full screen.</p>
+            </article>
+            <article>
+              <h3>Made for phones</h3>
+              <p>In full screen the summary of your recitation waits until you leave, so the page keeps its full size.</p>
+            </article>
+          </div>
+        </section>
+      </main>
+      <footer class="site-foot">
+        <div class="foot-brand">
+          <a class="wordmark" href="./" aria-label="Tilawa"><span>tilawa</span><span lang="ar">تلاوة</span></a>
+          <span class="fork-note">A fork by <a href="https://farhan-shakib.github.io" target="_blank" rel="noopener">Farhan</a></span>
+          <p>Recite from anywhere in the Quran. It follows you, on your device.</p>
+        </div>
+        <nav aria-label="Original project"><h2>Original project</h2>
+          <a href="https://tilawa.dev" target="_blank" rel="noopener">Tilawa website</a>
+          <a href="https://github.com/yazinsai/tilawa" target="_blank" rel="noopener">Source on GitHub</a>
+          <a href="https://github.com/yazinsai/tilawa/blob/main/LICENSE" target="_blank" rel="noopener">MIT licence</a>
+        </nav>
+        <nav aria-label="This fork"><h2>This fork</h2>
+          <a href="https://farhan-shakib.github.io" target="_blank" rel="noopener">Farhan's website</a>
+          <a href="ar/" lang="ar" hreflang="ar">العربية</a>
+          <a href="bn/" lang="bn" hreflang="bn">বাংলা</a>
+        </nav>
+        <nav aria-label="Credits"><h2>Credits</h2>
+          <a href="https://qul.tarteel.ai/resources/mushaf-layout/indopak-15-lines-layout-qudratullah?tab=licence" target="_blank" rel="noopener">IndoPak layout: QUL (CC BY 4.0)</a>
+          <a href="https://qul.tarteel.ai/resources/font/indopak-nastaleeq-font?tab=licence" target="_blank" rel="noopener">IndoPak font and text: Ayman Siddiqui</a>
+          <a href="https://github.com/yazinsai/tilawa#licence-and-credits" target="_blank" rel="noopener">Speech model: Tilawa (CC BY 4.0)</a>
+        </nav>
+        <p class="foot-end">Free and open source. Your audio stays on your device.</p>
+      </footer>
+    </div>
+  </body>
+</html>
