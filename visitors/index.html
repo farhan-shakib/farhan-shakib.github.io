@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VISITORS | MD. FARHAN SHAKIB</title>
+    <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.x.x/dist/alpine.min.js" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <style>
+        [x-cloak] { display: none !important; }
+        #map { height: 420px; z-index: 0; }
+    </style>
+</head>
+
+<body>
+    <div class="container mx-auto max-w-5xl mt-8">
+        <nav class="bg-white p-4" x-data="{ open: false }">
+            <div class="container mx-auto flex justify-between items-center">
+                <a href="../index.html" class="text-gray-600 text-lg font-semibold hover:text-black">
+                    Md. Farhan Shakib
+                </a>
+                <div class="block lg:hidden">
+                    <button class="text-gray-500 w-10 h-10 relative focus:outline-none bg-white" @click="open = !open"
+                        id="menu-button">
+                        <span class="sr-only"></span>
+                        <div class="block w-5 absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                            <span aria-hidden="true"
+                                class="block absolute h-0.5 w-5 bg-current transform transition duration-500 ease-in-out"
+                                :class="{'rotate-45': open, '-translate-y-1.5': !open }"></span>
+                            <span aria-hidden="true"
+                                class="block absolute h-0.5 w-5 bg-current transform transition duration-500 ease-in-out"
+                                :class="{'opacity-0': open }"></span>
+                            <span aria-hidden="true"
+                                class="block absolute h-0.5 w-5 bg-current transform transition duration-500 ease-in-out"
+                                :class="{'-rotate-45': open, 'translate-y-1.5': !open}"></span>
+                        </div>
+                    </button>
+                </div>
+                <ul id="menu" class="hidden lg:flex space-x-4">
+                    <li><a href="../index.html" class="text-gray-600 font-bold hover:text-black">HOME</a></li>
+                    <!-- <li><a href="#" class="text-gray-600 font-bold hover:text-black">RESEARCH</a></li> -->
+                    <li><a href="../publications.html" class="text-gray-600 font-bold hover:text-black">PUBLICATIONS</a>
+                    </li>
+                    <li><a href="./" class="text-gray-600 font-bold hover:text-black">VISITORS</a></li>
+                    <!-- <li><a href="#" class="text-gray-600 font-bold hover:text-black">COURSE MATERIALS</a></li> -->
+                </ul>
+            </div>
+            <div id="mobile-menu" x-show="open" x-cloak class="lg:hidden transition ease-in-out duration-300">
+                <ul class="space-y-2 p-4">
+                    <li><a href="../index.html" class="text-gray-600 font-bold hover:text-black block">HOME</a></li>
+                    <!-- <li><a href="#" class="text-gray-600 font-bold hover:text-black block">RESEARCH</a></li> -->
+                    <li><a href="../publications.html"
+                            class="text-gray-600 font-bold hover:text-black block">PUBLICATIONS</a></li>
+                    <li><a href="./" class="text-gray-600 font-bold hover:text-black block">VISITORS</a></li>
+                    <!-- <li><a href="#" class="text-gray-600 font-bold hover:text-black block">COURSE MATERIALS</a></li> -->
+                </ul>
+            </div>
+        </nav>
+
+        <main class="p-4 mt-4">
+            <h1 class="text-xl font-bold mb-4">Visitors</h1>
+            <p id="status" class="text-gray-700 mb-4" role="status">Loading...</p>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                <div>
+                    <p class="text-gray-600 text-sm">Unique visitors</p>
+                    <p id="unique" class="text-xl font-bold break-words">–</p>
+                </div>
+                <div>
+                    <p class="text-gray-600 text-sm">Daily visits</p>
+                    <p id="visits" class="text-xl font-bold break-words">–</p>
+                </div>
+                <div>
+                    <p class="text-gray-600 text-sm">Countries</p>
+                    <p id="country-count" class="text-xl font-bold break-words">–</p>
+                </div>
+                <div>
+                    <p class="text-gray-600 text-sm">Your location</p>
+                    <p id="you" class="text-xl font-bold break-words">–</p>
+                </div>
+            </div>
+
+            <div id="map" class="rounded border" aria-label="Map of visitor locations"></div>
+
+            <div class="grid lg:grid-cols-2 gap-8 mt-8">
+                <section>
+                    <h2 class="text-lg font-semibold mb-3">Visits by country</h2>
+                    <div id="countries"></div>
+                </section>
+                <section>
+                    <h2 class="text-lg font-semibold mb-3">Visits by operating system</h2>
+                    <div id="systems"></div>
+                    <h2 class="text-lg font-semibold mt-6 mb-3">Visitors by page</h2>
+                    <div id="pages"></div>
+                </section>
+                <section>
+                    <h2 class="text-lg font-semibold mb-3">Unique visitors over time</h2>
+                    <div id="chart" class="relative"></div>
+                </section>
+                <section>
+                    <h2 class="text-lg font-semibold mb-3">Recent visits</h2>
+                    <ul id="recent"></ul>
+                </section>
+            </div>
+
+            <section class="mt-8 text-sm text-gray-700">
+                <h2 class="text-lg font-semibold mb-2">What is recorded</h2>
+                <p>Once a day for each page you open, this site saves the page, an approximate city and country, your
+                    operating system and the time.
+                    The records are public. Your IP address is sent to a lookup service (ipwho.is or ipapi.co) to find
+                    the city, but this site does not save it. Your browser remembers its last visit and the pages opened that day in local storage, so
+                    that repeat views are not counted.</p>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+    <script src="track.js" defer></script>
+    <script src="visitors.js" defer></script>
+</body>
+
+</html>
